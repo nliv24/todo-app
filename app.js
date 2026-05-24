@@ -24,6 +24,12 @@ function addHabit(name) {
   render();
 }
 
+function clearCompleted() {
+  const today = getToday();
+  saveHabits(loadHabits().filter(h => !h.completedDates.includes(today)));
+  render();
+}
+
 function deleteHabit(id) {
   saveHabits(loadHabits().filter(h => h.id !== id));
   render();
@@ -49,11 +55,13 @@ function render() {
   const progressWrap = document.getElementById('progress-wrap');
   const progressLabel = document.getElementById('progress-label');
   const progressFill = document.getElementById('progress-bar-fill');
+  const listFooter = document.getElementById('list-footer');
 
   list.innerHTML = '';
 
   if (habits.length === 0) {
     progressWrap.hidden = true;
+    listFooter.hidden = true;
     const msg = document.createElement('p');
     msg.className = 'empty-state';
     msg.textContent = 'No habits yet. Add one above to get started.';
@@ -65,6 +73,9 @@ function render() {
   progressWrap.hidden = false;
   progressLabel.textContent = `${doneCount} of ${habits.length} done today`;
   progressFill.style.width = `${Math.round((doneCount / habits.length) * 100)}%`;
+
+  listFooter.hidden = doneCount === 0;
+  document.getElementById('clear-completed-btn').onclick = clearCompleted;
 
   habits.forEach(habit => {
     const done = habit.completedDates.includes(today);

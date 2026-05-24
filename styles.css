@@ -190,6 +190,29 @@ h1 {
   color: #ef4444;
 }
 
+/* List footer */
+
+.list-footer {
+  margin-top: 1rem;
+  display: flex;
+  justify-content: flex-end;
+}
+
+#clear-completed-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 0.875rem;
+  color: #71717a;
+  padding: 0.3rem 0.5rem;
+  border-radius: 6px;
+}
+
+#clear-completed-btn:hover {
+  color: #ef4444;
+  background: #fef2f2;
+}
+
 /* Empty state */
 
 .empty-state {
